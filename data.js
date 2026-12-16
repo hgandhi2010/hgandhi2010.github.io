@@ -11,7 +11,7 @@ window.PORTFOLIO = {
   location: "Toronto, Ontario",
   tagline:
     "I build and maintain the systems businesses run on — RPG IV applications on IBM i, Microsoft 365 and Active Directory, and hardened Linux infrastructure.",
-  photo: "images/profile.jpg",           // put your headshot here
+  photo: "profile.jpg",           // put your headshot here
   // Contact details are encoded so bots scanning the page can't read them.
   // To change them, ask Claude, or encode with: btoa("you@example.com").split("").reverse().join("")
   contact: {
