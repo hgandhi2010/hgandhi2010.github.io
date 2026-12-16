@@ -19,7 +19,7 @@ window.PORTFOLIO = {
     phone: "3IzM3MjN4cDN2EzK"                          // delete this line to hide your phone number
   },
   github: "hgandhi2010",
-  linkedin: "https://www.linkedin.com/in/heming-96519b24b",
+  linkedin: "https://www.linkedin.com/in/heming-96519b24b/",
   resume: "",                            // e.g. "Hemin-Gandhi-Resume.pdf" to show a download button
 
   about: [
