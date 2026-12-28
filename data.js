@@ -35,14 +35,14 @@ window.PORTFOLIO = {
     ["platform", "IBM i · RPG IV · Db2 for i"],
     ["infra",    "Linux · SSH · Git"],
     ["based",    "Toronto, ON"],
-    ["status",   "Open to opportunities"]
+    ["status",   "Open to projects, IT consulting & freelance"]
   ],
 
   stats: [
     { value: "3+", label: "years in IT" },
     { value: "2",  label: "years full-time at Spicers" },
     { value: "2",  label: "technical internships" },
-    { value: "6",  label: "certifications" }
+    { value: "5",  label: "certifications" }
   ],
 
   /* ---- What you're working on now ---- */
@@ -149,16 +149,84 @@ window.PORTFOLIO = {
     { group: "Hardware & IoT",     items: ["ESP32", "Circuit design", "Embedded firmware", "Workstation imaging"] }
   ],
 
-  certifications: [
-    { name: "Getting Started with IBM i",              issuer: "IBM Training" },
-    { name: "Getting Started with IBM i Development",  issuer: "IBM Training" },
-    { name: "RPG IV Programming Fundamentals",         issuer: "IBM i" },
-    { name: "Workshop for IBM i (AS06G)",              issuer: "IBM" },
-    { name: "Introduction to Linux",                   issuer: "Course" },
-    { name: "Learn Python 3",                          issuer: "Course" }
+  /* ---- Education (shown first), then certifications ---- */
+  education: [
+    {
+      school: "Seneca Polytechnic",
+      program: "Computer Engineering Technology (ECT)",
+      dates: "2022 — 2024",
+      summary:
+        "Seneca's computer engineering program, built on three branches: electronics, programming, and IT infrastructure and networking.",
+      points: [
+        "Digital and analog circuit principles, including embedded systems",
+        "Building, testing and maintaining embedded and IoT devices and their applications",
+        "Integrating software and hardware components over connection protocols",
+        "Designing, testing and securing networked systems and computing environments",
+        "Diagnosing, troubleshooting and documenting technical problems, using project-management practices"
+      ]
+    }
   ],
 
-  education: [
-    { school: "Seneca Polytechnic", program: "ECT program", dates: "2022 — 2024" }
+  certifications: [
+    {
+      name: "Getting Started with IBM i",
+      issuer: "IBM Training · DL06004G",
+      summary: "Hands-on introduction to the IBM i platform, its architecture and everyday operation.",
+      points: [
+        "IBM i architecture on IBM Power hardware",
+        "Navigating the system and using basic CL commands",
+        "The IBM i file system",
+        "Working with libraries and objects",
+        "User profiles and security concepts, with live lab access"
+      ]
+    },
+    {
+      name: "Getting Started with IBM i Development",
+      issuer: "IBM Training · DL06005G",
+      summary: "Foundations of building and running applications on IBM i.",
+      points: [
+        "Db2 for i and its database tools",
+        "Source files and development tools (IDEs)",
+        "Compiling and running programs",
+        "Traditional programs and ILE (Integrated Language Environment)",
+        "Overview of open-source programming on IBM i"
+      ]
+    },
+    {
+      name: "RPG IV Programming Fundamentals Workshop for IBM i",
+      issuer: "IBM · AS06G",
+      summary: "Writing, debugging and maintaining modern free-format RPG IV programs on IBM i.",
+      points: [
+        "RPG IV language, specifications and free-format coding",
+        "The development cycle: edit, compile, bind and run",
+        "Report and interactive display programs",
+        "Structured and modular programming, and using the debugger",
+        "Db2 for i record-level access, with an introduction to embedded SQL"
+      ]
+    },
+    {
+      name: "Introduction to Linux",
+      issuer: "Course",
+      summary: "Working confidently on Linux systems from the command line.",
+      points: [
+        "Linux distributions, the boot process and the filesystem layout",
+        "Command-line navigation and file management",
+        "Users, groups and file permissions",
+        "Processes, packages and system services",
+        "Networking basics and shell scripting"
+      ]
+    },
+    {
+      name: "Learn Python 3",
+      issuer: "Course",
+      summary: "Core Python programming, from syntax to object-oriented code.",
+      points: [
+        "Syntax, variables, data types and control flow",
+        "Functions and modules",
+        "Lists, dictionaries and string handling",
+        "Classes and object-oriented programming",
+        "Reading and writing files, and handling errors"
+      ]
+    }
   ]
 };

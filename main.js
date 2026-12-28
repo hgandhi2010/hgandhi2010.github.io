@@ -86,9 +86,18 @@ $("graph").innerHTML = D.experience.map(o => {
 $("skills-grid").innerHTML = D.skills.map((g, gi) => `
   <div class="card bx reveal"><h4><span>// ${esc(g.group.toLowerCase())}</span><i>0${gi + 1}</i></h4>
   <ul>${g.items.map((it, i) => `<li data-n="${String(i + 1).padStart(2, "0")}">${esc(it)}</li>`).join("")}</ul></div>`).join("");
+$("edu").innerHTML = D.education.map(e => `
+  <article class="card bx edu-card reveal">
+    <div class="top"><div><h4>${esc(e.program)}</h4><div class="school">${esc(e.school)}</div></div><div class="dates">${esc(e.dates)}</div></div>
+    ${e.summary ? `<p>${esc(e.summary)}</p>` : ""}
+    ${e.points?.length ? `<ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+  </article>`).join("");
 $("certs").innerHTML = D.certifications.map((c, i) => `
-  <div class="cert reveal"><i>C${String(i + 1).padStart(2, "0")}</i><div><b>${esc(c.name)}</b><small>${esc(c.issuer)}</small></div></div>`).join("");
-$("edu").innerHTML = D.education.map(e => `<b>${esc(e.school)}</b> — ${esc(e.program)} · <span class="mono">${esc(e.dates)}</span>`).join("<br>");
+  <div class="cert reveal">
+    <div class="cert-h"><i>C${String(i + 1).padStart(2, "0")}</i><div><b>${esc(c.name)}</b><small>${esc(c.issuer)}</small></div></div>
+    ${c.summary ? `<p>${esc(c.summary)}</p>` : ""}
+    ${c.points?.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
+  </div>`).join("");
 
 $("gh-link").textContent = "github.com/" + D.github;
 $("gh-link").href = "https://github.com/" + D.github;

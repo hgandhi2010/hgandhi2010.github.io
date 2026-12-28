@@ -211,7 +211,7 @@ h1 span{color:var(--muted);font-weight:300}
         </div>
       </div>
       <div>
-        <div class="eyebrow"><span class="dot"></span><span id="loc">Toronto, Ontario</span><span class="hide-sm">&nbsp;· open to opportunities</span></div>
+        <div class="eyebrow"><span class="dot"></span><span id="loc">Toronto, Ontario</span><span class="hide-sm">&nbsp;· open to projects, consulting &amp; freelance</span></div>
         <h1 id="h1">Hemin<br><span>Gandhi</span></h1>
         <div class="role"><span id="role">Junior Programmer Analyst · RPG / IBM i</span><span class="caret"></span></div>
       </div>
@@ -392,15 +392,26 @@ h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.08;font-w
 .skills li{font-size:14px;color:#c7cdd7;padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
 .skills li::before{content:attr(data-n);font:11px var(--mono);color:var(--dim);padding-top:2px}
 .skills li:last-child{border:0}
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px;align-items:start}
 @media(max-width:1060px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.certs{grid-template-columns:minmax(0,1fr)}}
-.cert{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.cert{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:12px}
+.cert-h{display:flex;gap:14px;align-items:flex-start}
 .cert i{flex:none;width:34px;height:34px;border:1px solid var(--line3);border-radius:4px;color:var(--accent);display:grid;place-items:center;font:normal 11px var(--mono)}
-.cert b{font-weight:500;font-size:14px;display:block;line-height:1.35}
+.cert b{font-weight:600;font-size:15px;display:block;line-height:1.35}
 .cert small{color:var(--dim);font:12px var(--mono)}
-.edu{margin-top:14px;color:var(--muted);font-size:14px;border:1px dashed var(--line2);border-radius:var(--r);padding:14px 16px}
-.edu b{color:var(--text);font-weight:500}
+.cert p{color:var(--muted);font-size:14px}
+.cert ul,.edu-card ul{list-style:none;display:grid;gap:7px;border-top:1px dashed var(--line);padding-top:12px}
+.cert li,.edu-card li{position:relative;padding-left:18px;font-size:14px;color:#c7cdd7}
+.cert li::before,.edu-card li::before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;border:1px solid var(--accent);transform:rotate(45deg)}
+.edu-card{margin-top:18px}
+.edu-card .top{display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;margin-bottom:8px}
+.edu-card h4{font-size:19px;font-weight:600;letter-spacing:-.02em}
+.edu-card .school{color:var(--muted);font-size:14px;margin-top:2px}
+.edu-card .dates{font:12px var(--mono);color:var(--accent);white-space:nowrap}
+.edu-card p{color:var(--muted);margin-bottom:14px;max-width:760px}
+.edu-card ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 26px}
+@media(max-width:760px){.edu-card ul{grid-template-columns:minmax(0,1fr)}}
 h3.sub{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:60px}
 </style>
 <section id="skills"><div class="wrap rail">
@@ -410,9 +421,10 @@ h3.sub{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:60px}
     <h2>Toolkit</h2>
   </div>
   <div class="skills" id="skills-grid"></div>
-  <h3 class="sub reveal">Certifications & education</h3>
+  <h3 class="sub reveal">Education</h3>
+  <div id="edu"></div>
+  <h3 class="sub reveal">Certifications</h3>
   <div class="certs" id="certs"></div>
-  <div class="edu reveal" id="edu"></div>
 </div></section>
 
 <!-- github -->
@@ -474,7 +486,7 @@ h3.sub{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:60px}
   <div class="reveal">
     <div class="label">contact <i>/ open channel</i></div>
     <h2>Let's work together.</h2>
-    <p class="lead">Open to roles in IBM i development, infrastructure and cloud operations — Greater Toronto Area or remote.</p>
+    <p class="lead">Open to collaborating on projects, IT consulting and freelance work — Greater Toronto Area or remote.</p>
     <div class="contact-list" id="contact-list"></div>
     <div class="cta" id="contact-cta"></div>
   </div>
