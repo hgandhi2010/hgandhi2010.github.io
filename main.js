@@ -264,15 +264,15 @@ function layout() {
     const lab = el.parentElement.querySelector(".label"), n = ns[i];
     if (!lab) return "";
     const y = docRect(lab).cy, x2 = docRect(lab).l - (n.w < 70 ? 6 : 10), k = n.r + (n.w < 70 ? 8 : 18);
-    return `<path d="M${n.r + 2},${n.cy} L${k - 8},${n.cy} Q${k},${n.cy} ${k},${(n.cy + y) / 2} Q${k},${y} ${k + 8},${y} L${x2},${y}" fill="none" stroke="rgba(79,195,247,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 7" class="flow"/>
-      <circle cx="${x2 + 3}" cy="${y}" r="3.2" fill="#4fc3f7"/>
-      <circle cx="${n.cx}" cy="${n.cy}" r="${n.w / 2 + (n.w < 70 ? 3 : 8)}" fill="rgba(7,10,15,.88)" stroke="rgba(79,195,247,.3)" stroke-dasharray="2 5"/>`;
-  }).join("") + `<circle cx="${s.cx}" cy="${s.b}" r="4" fill="#4fc3f7"/>`;
+    return `<path d="M${n.r + 2},${n.cy} L${k - 8},${n.cy} Q${k},${n.cy} ${k},${(n.cy + y) / 2} Q${k},${y} ${k + 8},${y} L${x2},${y}" fill="none" stroke="rgba(255,107,44,.55)" stroke-width="2" stroke-linecap="round" stroke-dasharray="0 7" class="flow"/>
+      <circle cx="${x2 + 3}" cy="${y}" r="3.2" fill="#ff6b2c"/>
+      <circle cx="${n.cx}" cy="${n.cy}" r="${n.w / 2 + (n.w < 70 ? 3 : 8)}" fill="rgba(14, 15, 17,.88)" stroke="rgba(255,107,44,.3)" stroke-dasharray="2 5"/>`;
+  }).join("") + `<circle cx="${s.cx}" cy="${s.b}" r="4" fill="#ff6b2c"/>`;
   if (!reduce && !packG.childElementCount) {
     // packets ride the cable with native SVG animation — no per-frame JavaScript
     const count = 9;
     packG.innerHTML = Array.from({ length: count }, (_, i) =>
-      `<circle r="${i % 3 ? 2.4 : 3.4}" fill="${i % 3 ? "#bdeeff" : "#ffffff"}" filter="url(#glow)"><animateMotion dur="${Math.max(18, pathLen / 140).toFixed(1)}s" begin="-${(i * Math.max(18, pathLen / 140) / count).toFixed(1)}s" repeatCount="indefinite" calcMode="linear"><mpath href="#w-base" xlink:href="#w-base"/></animateMotion></circle>`).join("");
+      `<circle r="${i % 3 ? 2.4 : 3.4}" fill="${i % 3 ? "#ffd9c7" : "#ffffff"}" filter="url(#glow)"><animateMotion dur="${Math.max(18, pathLen / 140).toFixed(1)}s" begin="-${(i * Math.max(18, pathLen / 140) / count).toFixed(1)}s" repeatCount="indefinite" calcMode="linear"><mpath href="#w-base" xlink:href="#w-base"/></animateMotion></circle>`).join("");
   }
   light();
 }
