@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#080b10">
+<meta name="theme-color" content="#070a0f">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hemin Gandhi · Junior Programmer Analyst</title>
-<meta name="claude:search" content="A personal portfolio website for a junior programmer analyst working with RPG on IBM i and Linux infrastructure. Visitors read about current projects, work experience, skills, certifications and recent GitHub commits. It has a dark blueprint engineering look: 3D server, monitor, switch, chip and database models down the page, joined by one cable with cyan data dots flowing through it. Also called a personal site, resume site or developer portfolio.">
-<meta name="description" content="Hemin Gandhi — Junior Programmer Analyst (RPG / IBM i) building Linux infrastructure. Toronto, Ontario.">
+<meta name="claude:search" content="A personal portfolio website for a junior programmer analyst who works with RPG on IBM i and builds Linux infrastructure. Visitors read about current projects, work experience, skills, certifications and recent GitHub commits. It looks like a dark blueprint engineering drawing, with 3D server hardware down the page joined by one cable carrying cyan data dots, a system schematic and a git-graph timeline. Also called a personal site, resume site or developer portfolio.">
+<meta name="description" content="Hemin Gandhi — Junior Programmer Analyst (RPG / IBM i) at Spicers Canada, building hardened Linux infrastructure. Toronto, Ontario.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hemin Gandhi · Junior Programmer Analyst">
 <meta property="og:description" content="RPG IV on IBM i, Microsoft 365 and Active Directory, and hardened Linux infrastructure.">
@@ -20,232 +20,80 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#080b10; --panel:#0c1118; --card:rgba(120,170,220,.035); --line:rgba(140,180,220,.10); --line2:rgba(140,180,220,.18);
-  --text:#e8edf3; --muted:#8a96a6; --dim:#566070; --accent:#4fc3f7; --ok:#3ddc97; --warn:#f5b54a;
-  --max:1180px; --r:6px; --rail:134px; --node:96px;
+  --bg:#070a0f; --bg2:#0a0f16; --face:#0c1520; --face2:#09111a; --card:rgba(10,15,22,.82);
+  --line:rgba(130,175,220,.10); --line2:rgba(130,175,220,.20); --line3:rgba(79,195,247,.45);
+  --text:#e7edf4; --muted:#8b97a8; --dim:#5a6575; --accent:#4fc3f7; --accent2:#2f7fd8; --ok:#3ddc97; --warn:#f5b54a;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --max:1180px; --r:6px; --rail:132px; --node:96px; --gut:24px;
 }
-@media(max-width:700px){:root{--rail:66px;--node:54px}}
+@media(max-width:700px){:root{--rail:64px;--node:50px;--gut:16px}}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
-body{position:relative;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),
-  linear-gradient(rgba(140,180,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,220,.035) 1px,transparent 1px);
-  background-size:120px 120px,120px 120px,24px 24px,24px 24px;
-  mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 85%)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px;background:var(--bg)}
+body{position:relative;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font-family:var(--mono)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut);position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.paused,.paused *{animation-play-state:paused!important}
+/* blueprint sheet */
+.sheet{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px),
+  linear-gradient(rgba(130,175,220,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(130,175,220,.035) 1px,transparent 1px);
+  background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+.sheet::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 60% 0%,rgba(47,127,216,.12),transparent 70%),linear-gradient(90deg,var(--bg),transparent 12%,transparent 88%,var(--bg))}
+/* corner brackets */
 .bx{position:relative}
-.bx::before,.bx::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--accent);border-style:solid;opacity:.7;pointer-events:none;z-index:2}
+.bx::before,.bx::after{content:"";position:absolute;width:12px;height:12px;border:0 solid var(--accent);opacity:.75;pointer-events:none;z-index:2}
 .bx::before{top:-1px;left:-1px;border-width:1px 0 0 1px}
 .bx::after{bottom:-1px;right:-1px;border-width:0 1px 1px 0}
-
-/* wiring layer + 3D layer */
-#wire{position:absolute;top:0;left:0;z-index:0;pointer-events:none;overflow:visible}
-#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:40;pointer-events:none}
-.flow{animation:flow 1.1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-22}}
-
-/* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-nav.scrolled{background:rgba(8,11,16,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.logo{font-family:"JetBrains Mono",monospace;font-size:14px;display:flex;align-items:center;gap:10px}
-.logo b{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);font-weight:500;border-radius:4px;font-size:12px}
-nav ul{display:flex;gap:26px;list-style:none;font-size:13px;color:var(--muted);font-family:"JetBrains Mono",monospace}
-nav ul a:hover{color:var(--accent)}
-.menu-btn{display:none;background:none;border:1px solid var(--line2);color:var(--text);width:44px;height:44px;border-radius:4px;font-size:18px}
-@media(max-width:860px){
-  .menu-btn{display:block}
-  nav ul{position:fixed;top:64px;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,11,16,.97);border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s;padding:8px 24px 16px}
-  nav ul.open{transform:none}
-  nav ul a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-}
-
-/* hero */
-#hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:100px 0 70px}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:56px;align-items:center;width:100%}
-@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:40px}}
-.id{display:flex;gap:30px;align-items:center}
-.photo-wrap{perspective:900px;flex:none}
-.photo{position:relative;width:180px;aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .2s ease-out}
-.photo .frame{position:absolute;inset:0;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--panel)}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .initials{position:absolute;inset:0;display:none;place-items:center;font-size:52px;font-weight:600;color:rgba(255,255,255,.12)}
-.photo.noimg .initials{display:grid}
-.photo .glow{position:absolute;inset:-2px;border-radius:8px;background:linear-gradient(140deg,rgba(79,195,247,.5),transparent 45%,transparent 60%,rgba(79,195,247,.3));filter:blur(14px);opacity:.5;z-index:-1;transform:translateZ(-30px)}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);border:1px solid var(--line2);padding:6px 12px;border-radius:4px;font-family:"JetBrains Mono",monospace}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2.4s infinite;flex:none}
-@keyframes pulse{50%{opacity:.35}}
-h1{font-size:clamp(40px,6vw,74px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:18px 0 12px}
-h1 span{color:var(--muted);font-weight:300}
-.role{font-family:"JetBrains Mono",monospace;font-size:clamp(13px,1.5vw,15px);color:var(--accent)}
-.role::before{content:"> ";color:var(--dim)}
-.caret{display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.tagline{font-size:17px;color:var(--muted);max-width:600px;margin-top:28px}
-.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:4px;font-size:14px;font-weight:500;transition:transform .2s,border-color .2s,color .2s;min-height:44px}
-.btn.primary{background:var(--accent);color:#04121c}
-.btn.primary:hover{transform:translateY(-2px)}
-.btn.ghost{border:1px solid var(--line2);background:rgba(8,11,16,.6)}
-.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-.srv{border:1px solid var(--line2);border-radius:var(--r);background:rgba(10,14,20,.7)}
-.srv-bar{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim)}
-.srv-bar .live{display:flex;gap:8px;align-items:center;color:var(--ok)}
-#srv{height:420px}
-.srv-foot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11px}
-.srv-foot div{padding:10px 12px;color:var(--dim)}
-.srv-foot div+div{border-left:1px solid var(--line)}
-.srv-foot b{display:block;color:var(--text);font-weight:500;font-size:12px}
-@media(max-width:980px){.srv{max-width:420px}#srv{height:300px}}
-@media(max-width:560px){
-  .id{gap:18px;align-items:flex-start}
-  .photo{width:104px}
-  h1{font-size:38px;margin:12px 0 8px}
-  .eyebrow{font-size:11px;padding:5px 9px}
-  .eyebrow .hide-sm{display:none}
-  .cta .btn{flex:1 1 calc(50% - 6px)}.cta .btn.primary{flex-basis:100%}
-  #srv{height:260px}
-}
-
-/* sections on the rail */
-section{padding:110px 0;position:relative}
-@media(max-width:700px){section{padding:76px 0}}
-.rail{padding-left:calc(24px + var(--rail))}
-.rn{position:absolute;left:24px;top:-28px;width:var(--node);height:var(--node)}
-@media(max-width:700px){.rn{left:10px;top:-16px}.rail{padding-left:calc(12px + var(--rail))}}
-.label{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);letter-spacing:.06em;margin-bottom:12px;min-height:20px;display:flex;align-items:center}
-h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.1;font-weight:600;margin-bottom:18px}
-.lead{color:var(--muted);font-size:17px;max-width:640px}
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-
-/* about */
-#about p{color:var(--muted);font-size:17px;margin-bottom:16px;max-width:760px}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px;max-width:640px}
-.stat{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:18px 16px}
-.stat b{display:block;font-size:30px;font-weight:600;letter-spacing:-.04em}
-.stat span{color:var(--muted);font-size:12px;display:block;line-height:1.4}
-@media(max-width:520px){.stat{padding:14px 12px}.stat b{font-size:24px}.stat span{font-size:11.5px}}
-
-/* cards */
-.card{position:relative;border:1px solid var(--line);background:rgba(10,14,20,.75);border-radius:var(--r);padding:30px;transition:border-color .3s,transform .2s ease-out}
-.card:hover{border-color:var(--line2)}
-.tilt{transform-style:preserve-3d}
-.now-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:40px}
-@media(max-width:960px){.now-grid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.card{padding:20px}}
-.card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim)}
-.status{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:var(--ok);border:1px solid rgba(61,220,151,.25);background:rgba(61,220,151,.06);padding:3px 10px;border-radius:3px}
-.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.card h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-bottom:10px}
-.card .sum{color:var(--muted);margin-bottom:18px}
-.card ul.pts{list-style:none;display:grid;gap:10px;margin-bottom:22px}
-.card ul.pts li{position:relative;padding-left:20px;font-size:15px;color:#c6ccd6}
-.card ul.pts li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border:1px solid var(--accent);transform:rotate(45deg) scale(.7)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:11px;color:var(--muted);border:1px solid var(--line2);padding:3px 9px;border-radius:3px;font-family:"JetBrains Mono",monospace}
-.card .more{display:inline-flex;gap:6px;margin-top:20px;font-size:13px;color:var(--accent);font-family:"JetBrains Mono",monospace}
-
-/* experience */
-.timeline{margin-top:40px;display:grid;gap:18px}
-.job{border:1px solid var(--line);background:rgba(10,14,20,.75);border-radius:var(--r);padding:22px 24px}
-.job.now{border-color:rgba(79,195,247,.35)}
-.job-head{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;margin-bottom:10px}
-.job h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
-.job .org{color:var(--muted);font-size:14px}
-.job .dates{color:var(--dim);font-size:12px;font-family:"JetBrains Mono",monospace;white-space:nowrap}
-.job.now .dates{color:var(--accent)}
-.job ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:15px}
-.job li{padding-left:16px;position:relative}
-.job li::before{content:"–";position:absolute;left:0;color:var(--dim)}
-
-/* skills */
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
-@media(max-width:1060px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}}
-.skills .card{padding:22px}
-.skills h4{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--accent);font-weight:500;margin-bottom:10px}
-.skills ul{list-style:none}
-.skills li{font-size:14px;color:#c6ccd6;padding:8px 0;border-bottom:1px dashed var(--line)}
-.skills li:last-child{border:0}
-.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
-@media(max-width:1060px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.certs{grid-template-columns:minmax(0,1fr)}}
-.cert{border:1px solid var(--line);background:rgba(10,14,20,.75);border-radius:var(--r);padding:16px 18px;display:flex;gap:14px;align-items:center}
-.cert i{flex:none;width:34px;height:34px;border:1px solid var(--line2);border-radius:4px;color:var(--accent);display:grid;place-items:center;font-style:normal;font-size:13px}
-.cert b{font-weight:500;font-size:14px;display:block;line-height:1.35}
-.cert small{color:var(--dim);font-size:12px;font-family:"JetBrains Mono",monospace}
-.edu{margin-top:16px;color:var(--muted);font-size:14px}
-.sub{margin-top:70px}
-
-/* github */
-.gh-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:40px}
-@media(max-width:960px){.gh-grid{grid-template-columns:minmax(0,1fr)}}
-.repos{display:grid;gap:12px;align-content:start}
-.repo{display:block;border:1px solid var(--line);background:rgba(10,14,20,.75);border-radius:var(--r);padding:18px 20px;transition:border-color .2s,transform .2s}
-.repo:hover{border-color:var(--accent);transform:translateY(-2px)}
-.repo b{font-weight:600;font-size:15px;font-family:"JetBrains Mono",monospace;overflow-wrap:anywhere}
-.repo p{color:var(--muted);font-size:14px;margin:6px 0 10px}
-.repo .meta{display:flex;gap:14px;font-size:11px;color:var(--dim);font-family:"JetBrains Mono",monospace;flex-wrap:wrap}
-.term{border:1px solid var(--line2);border-radius:var(--r);background:#05080c;overflow:hidden;align-self:start}
-.term-bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden}
-.term-bar i{width:9px;height:9px;border-radius:50%;background:#2a3442;flex:none}
-.term-bar span{margin-left:8px;overflow:hidden;text-overflow:ellipsis}
-.feed{list-style:none;padding:12px 16px;font-family:"JetBrains Mono",monospace;font-size:12.5px}
-.feed li{padding:7px 0;color:#c6ccd6;overflow-wrap:anywhere}
-.feed .h{color:var(--warn)}
-.feed .when{color:var(--dim);font-size:11px}
-.muted{color:var(--muted)}
-.skel{height:84px;border-radius:var(--r);background:linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,255,255,.05),rgba(255,255,255,.02));background-size:200% 100%;animation:sh 1.6s infinite}
-@keyframes sh{to{background-position:-200% 0}}
-
-/* contact */
-#contact{padding:120px 0 110px}
-#contact h2{font-size:clamp(34px,6vw,64px);margin-bottom:18px}
-#contact .lead{margin-bottom:28px}
-.contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:640px;margin-bottom:8px}
-@media(max-width:560px){.contact-list{grid-template-columns:minmax(0,1fr)}}
-.contact-list a{display:block;border:1px solid var(--line2);background:rgba(10,14,20,.75);border-radius:var(--r);padding:14px 16px;transition:border-color .2s}
-.contact-list a:hover{border-color:var(--accent)}
-.contact-list small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--dim)}
-.contact-list b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
-.reveal-btn{display:block;width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;border:1px dashed var(--line2);background:rgba(10,14,20,.75);border-radius:var(--r);padding:14px 16px;min-height:44px}
-.reveal-btn:hover{border-color:var(--accent)}
-.reveal-btn b{color:var(--accent)}
-.c-row{display:flex;gap:8px;align-items:stretch}
-.c-row a{flex:1}
-.copy{flex:none;border:1px solid var(--line2);background:rgba(10,14,20,.75);color:var(--muted);border-radius:var(--r);padding:0 14px;font:12px "JetBrains Mono",monospace;cursor:pointer;min-height:44px}
-.copy:hover{border-color:var(--accent);color:var(--accent)}
-.note{font-size:12px;color:var(--dim);margin:10px 0 0;font-family:"JetBrains Mono",monospace}
-footer{border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom));color:var(--dim);font-size:12px;font-family:"JetBrains Mono",monospace;position:relative;z-index:1;background:var(--bg)}
-footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+/* reveal (only when JS is running) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
+<div class="sheet" aria-hidden="true"></div>
 
-<svg id="wire" aria-hidden="true">
-  <defs>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  </defs>
-  <path id="w-base" fill="none" stroke="rgba(79,195,247,.16)" stroke-width="6" stroke-linecap="round"/>
-  <path id="w-dots" class="flow" fill="none" stroke="rgba(79,195,247,.55)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 11"/>
-  <path id="w-lit" fill="none" stroke="#4fc3f7" stroke-width="1.6" filter="url(#glow)"/>
+<!-- ===== wiring layer ===== -->
+<style>
+#wire{position:absolute;top:0;left:0;z-index:0;pointer-events:none;overflow:visible}
+.flow{animation:flow 1.1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+</style>
+<svg id="wire" aria-hidden="true" width="1" height="1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <path id="w-base" fill="none" stroke="rgba(79,195,247,.14)" stroke-width="7" stroke-linecap="round"/>
+  <path id="w-dots" class="flow" fill="none" stroke="rgba(79,195,247,.6)" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="0 11"/>
+  <path id="w-lit" fill="none" stroke="#4fc3f7" stroke-width="1.6"/>
   <g id="w-stubs"></g>
-  <g id="w-packets" filter="url(#glow)"></g>
+  <g id="w-packets"></g>
 </svg>
-<canvas id="gl" aria-hidden="true"></canvas>
 
+<!-- ===== nav ===== -->
+<style>
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent;padding-top:env(safe-area-inset-top)}
+nav.scrolled{background:rgba(7,10,15,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-family:var(--mono);font-size:14px;display:flex;align-items:center;gap:10px}
+.logo b{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--accent);color:var(--accent);font-weight:500;border-radius:4px;font-size:12px}
+nav ul{display:flex;gap:24px;list-style:none;font:13px var(--mono);color:var(--muted)}
+nav ul a:hover{color:var(--accent)}
+.menu-btn{display:none;background:none;border:1px solid var(--line2);width:44px;height:44px;border-radius:4px;font-size:18px;cursor:pointer}
+@media(max-width:880px){
+  .menu-btn{display:block}
+  nav ul{position:fixed;top:calc(64px + env(safe-area-inset-top));left:0;right:0;flex-direction:column;gap:0;background:rgba(7,10,15,.97);border-bottom:1px solid var(--line);padding:6px var(--gut) 14px;transform:translateY(-140%);transition:transform .3s;visibility:hidden}
+  nav ul.open{transform:none;visibility:visible}
+  nav ul a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+}
+</style>
 <nav id="nav"><div class="wrap">
-  <a href="#hero" class="logo"><b id="logo-ini"></b><span id="nav-name"></span></a>
-  <button class="menu-btn" id="menu-btn" aria-label="Open menu">≡</button>
+  <a href="#top" class="logo"><b id="logo-ini">HG</b><span id="nav-name">hemin-gandhi</span></a>
+  <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false">≡</button>
   <ul id="menu">
     <li><a href="#about">about</a></li>
-    <li><a href="#now">work</a></li>
+    <li><a href="#work">work</a></li>
     <li><a href="#experience">experience</a></li>
     <li><a href="#skills">skills</a></li>
     <li><a href="#github">github</a></li>
@@ -253,97 +101,398 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </ul>
 </div></nav>
 
-<header id="hero"><div class="wrap hero-grid">
+<!-- ===== 3D hardware (CSS 3D, no WebGL) ===== -->
+<style>
+.stage{perspective:1000px;display:grid;place-items:center;position:relative}
+.rig{position:relative;width:0;height:0;transform-style:preserve-3d}
+.spin{animation:spin 22s linear infinite}
+.sway{animation:sway 9s ease-in-out infinite alternate}
+@keyframes spin{from{transform:rotateX(-20deg) rotateY(0)}to{transform:rotateX(-20deg) rotateY(360deg)}}
+@keyframes sway{from{transform:rotateX(-14deg) rotateY(-38deg)}to{transform:rotateX(-14deg) rotateY(28deg)}}
+.part{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.part>i{position:absolute;left:0;top:0;display:block;background:var(--face);border:1px solid var(--line3);backface-visibility:visible}
+.part>i.s{background:var(--face2);border-color:rgba(79,195,247,.28)}
+.part>i.t{background:#0e1a27}
+.blade{position:absolute;left:8%;right:8%;height:7%;border:1px solid rgba(79,195,247,.35);background:#0b1521;display:flex;align-items:center;justify-content:flex-end;gap:3px;padding-right:5%}
+.led{width:4px;height:4px;border-radius:1px;background:var(--ok);box-shadow:0 0 6px var(--ok);animation:led 1.6s steps(1) infinite}
+.led.w{background:var(--warn);box-shadow:0 0 6px var(--warn)}
+@keyframes led{50%{opacity:.25}}
+.vent{position:absolute;left:8%;right:8%;height:5%;background:repeating-linear-gradient(90deg,rgba(79,195,247,.35) 0 2px,transparent 2px 6px);opacity:.6}
+.scr{position:absolute;inset:8%;background:#07121c;border:1px solid rgba(79,195,247,.3);padding:6% 7%;display:grid;align-content:start;gap:9%}
+.scr span{display:block;height:3px;border-radius:2px;background:var(--accent);opacity:.7;animation:type 3s ease-in-out infinite alternate}
+.scr span:nth-child(2n){background:var(--ok)}
+@keyframes type{from{transform:scaleX(.3);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.ports{position:absolute;inset:22% 6% 22% 6%;display:grid;grid-template-columns:repeat(8,1fr);gap:8%}
+.ports b{border:1px solid rgba(79,195,247,.5);background:#061019;position:relative}
+.ports b::after{content:"";position:absolute;top:-30%;left:30%;width:3px;height:3px;background:var(--ok);box-shadow:0 0 5px var(--ok);animation:led 1.2s steps(1) infinite}
+.ports b:nth-child(3n)::after{animation-delay:-.5s}.ports b:nth-child(4n)::after{animation-delay:-.9s;background:var(--warn);box-shadow:0 0 5px var(--warn)}
+.pins{position:absolute;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 7%,rgba(79,195,247,.55) 7% 10%) top/100% 7% no-repeat,
+  repeating-linear-gradient(90deg,transparent 0 7%,rgba(79,195,247,.55) 7% 10%) bottom/100% 7% no-repeat,
+  repeating-linear-gradient(0deg,transparent 0 7%,rgba(79,195,247,.55) 7% 10%) left/7% 100% no-repeat,
+  repeating-linear-gradient(0deg,transparent 0 7%,rgba(79,195,247,.55) 7% 10%) right/7% 100% no-repeat}
+.die{position:absolute;inset:28%;border:1px solid var(--accent);background:repeating-linear-gradient(45deg,rgba(79,195,247,.12) 0 3px,transparent 3px 7px)}
+.bays{position:absolute;inset:18% 5%;display:grid;grid-template-columns:repeat(6,1fr);gap:4%}
+.bays b{border:1px solid rgba(79,195,247,.4);background:#081320;position:relative}
+.bays b::after{content:"";position:absolute;right:15%;top:40%;width:3px;height:3px;background:var(--accent);box-shadow:0 0 5px var(--accent);animation:led 2s steps(1) infinite}
+.bays b:nth-child(2n)::after{animation-delay:-.7s}
+.ring{position:absolute;border:1px solid var(--accent);border-radius:50%;animation:ring 2.4s ease-out infinite}
+@keyframes ring{from{opacity:.9;scale:.3}to{opacity:0;scale:1.6}}
+.shadow{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(79,195,247,.22),transparent);transform:rotateX(90deg)}
+</style>
+
+<!-- ===== hero ===== -->
+<style>
+#top{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:calc(96px + env(safe-area-inset-top)) 0 60px;position:relative}
+.dwg{position:absolute;top:calc(78px + env(safe-area-inset-top));right:var(--gut);font:10px var(--mono);color:var(--dim);text-align:right;line-height:1.7;z-index:1}
+@media(max-width:700px){.dwg{display:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px;align-items:center;width:100%}
+@media(max-width:980px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:36px}}
+.id{display:flex;gap:28px;align-items:center}
+.photo-wrap{perspective:900px;flex:none}
+.photo{position:relative;width:176px;aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .25s ease-out}
+.photo .frame{position:absolute;inset:0;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .initials{position:absolute;inset:0;display:none;place-items:center;font-size:48px;font-weight:600;color:rgba(255,255,255,.14)}
+.photo.noimg .initials{display:grid}
+.photo .glow{position:absolute;inset:-2px;border-radius:8px;background:linear-gradient(140deg,rgba(79,195,247,.5),transparent 45%,transparent 60%,rgba(47,127,216,.4));filter:blur(14px);opacity:.5;z-index:-1}
+.photo .dimv{position:absolute;left:-18px;top:0;bottom:0;border-left:1px dashed var(--line2);font:9px var(--mono);color:var(--dim)}
+.photo .dimv span{position:absolute;top:50%;left:-4px;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:center;white-space:nowrap}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font:12px var(--mono);color:var(--muted);border:1px solid var(--line2);padding:6px 11px;border-radius:4px;background:rgba(7,10,15,.6)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);animation:pulse 2.4s infinite;flex:none}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.02;letter-spacing:-.045em;font-weight:600;margin:16px 0 10px}
+h1 span{color:var(--muted);font-weight:300}
+.role{font:clamp(13px,1.5vw,15px) var(--mono);color:var(--accent)}
+.role::before{content:"> ";color:var(--dim)}
+.caret{display:inline-block;width:8px;height:1.05em;background:var(--accent);vertical-align:-3px;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.tagline{font-size:17px;color:var(--muted);max-width:620px;margin-top:26px}
+.cta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:4px;font-size:14px;font-weight:500;min-height:44px;transition:transform .2s,border-color .2s,color .2s}
+.btn.primary{background:var(--accent);color:#03111b}
+.btn.primary:hover{transform:translateY(-2px)}
+.btn.ghost{border:1px solid var(--line2);background:rgba(7,10,15,.7)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.srv{border:1px solid var(--line2);border-radius:var(--r);background:rgba(9,13,19,.78)}
+.bar{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);font:11px var(--mono);color:var(--dim)}
+.bar .live{display:flex;gap:8px;align-items:center;color:var(--ok)}
+.srv .stage{height:360px}
+.term{border-top:1px solid var(--line);padding:12px 14px;font:11.5px/1.75 var(--mono);color:var(--muted);background:#05080c}
+.term .p{color:var(--accent)}.term .ok{color:var(--ok)}
+.term div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.term .tl{width:0;animation:typeline 1.2s steps(40) forwards}
+.term .tl:nth-child(2){animation-delay:1.3s}.term .tl:nth-child(3){animation-delay:2.6s}.term .tl:nth-child(4){animation-delay:3.4s}
+@keyframes typeline{to{width:100%}}
+.plate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);font:10.5px var(--mono)}
+.plate div{padding:9px 12px;color:var(--dim)}
+.plate div+div{border-left:1px solid var(--line)}
+.plate b{display:block;color:var(--text);font-weight:500;font-size:11.5px}
+@media(max-width:980px){.srv{max-width:460px}.srv .stage{height:300px}}
+@media(max-width:560px){
+  .id{gap:16px;align-items:flex-start}
+  .photo{width:100px}.photo .dimv{display:none}
+  h1{font-size:36px;margin:12px 0 8px}
+  .eyebrow{font-size:10.5px;padding:5px 8px}.eyebrow .hide-sm{display:none}
+  .role{font-size:12.5px}
+  .tagline{font-size:16px}
+  .cta .btn{flex:1 1 calc(50% - 5px)}.cta .btn.primary{flex-basis:100%}
+  .srv .stage{height:240px}
+}
+</style>
+<header id="top"><div class="dwg">DWG&nbsp;HG-001 · REV&nbsp;3.0<br><span id="dwg-date"></span></div><div class="wrap hero-grid">
   <div>
     <div class="id">
       <div class="photo-wrap">
         <div class="photo" id="photo">
           <div class="glow"></div>
-          <div class="frame bx"><img id="photo-img" alt=""><div class="initials" id="initials"></div></div>
+          <div class="dimv"><span>REF · 4:5</span></div>
+          <div class="frame bx"><img id="photo-img" alt="Photo of Hemin Gandhi" src="profile.jpg" width="800" height="1000"><div class="initials" id="initials">HG</div></div>
         </div>
       </div>
       <div>
-        <div class="eyebrow"><span class="dot"></span><span id="loc"></span><span class="hide-sm">&nbsp;· open to opportunities</span></div>
-        <h1 id="h1"></h1>
-        <div class="role"><span id="role"></span><span class="caret"></span></div>
+        <div class="eyebrow"><span class="dot"></span><span id="loc">Toronto, Ontario</span><span class="hide-sm">&nbsp;· open to opportunities</span></div>
+        <h1 id="h1">Hemin<br><span>Gandhi</span></h1>
+        <div class="role"><span id="role">Junior Programmer Analyst · RPG / IBM i</span><span class="caret"></span></div>
       </div>
     </div>
     <p class="tagline" id="tagline"></p>
     <div class="cta" id="hero-cta"></div>
   </div>
   <div class="srv bx">
-    <div class="srv-bar"><span>srv-01 · northvault-labs</span><span class="live"><span class="dot"></span>online</span></div>
-    <div id="srv" class="v3" data-kind="server"></div>
-    <div class="srv-foot"><div>access<b>key-only ssh</b></div><div>os<b>ubuntu 26.04</b></div><div>root login<b>disabled</b></div></div>
+    <div class="bar"><span>srv-01 · northvault-labs</span><span class="live"><span class="dot"></span>online</span></div>
+    <div class="stage" id="hero-stage"><div class="rig sway" data-kind="server" data-scale="1"></div></div>
+    <div class="term" aria-label="Terminal">
+      <div class="tl"><span class="p">$</span> ssh -p 2222 hemin@northvault-labs</div>
+      <div class="tl"><span class="ok">✓</span> Authenticated using publickey (ed25519)</div>
+      <div class="tl"><span class="p">$</span> sudo sshd -T | grep -i passwordauth</div>
+      <div class="tl">passwordauthentication <span class="ok">no</span></div>
+    </div>
+    <div class="plate"><div>os<b>ubuntu 26.04</b></div><div>access<b>key-only</b></div><div>root<b>disabled</b></div></div>
   </div>
 </div></header>
 
+<!-- ===== HUD strip ===== -->
+<style>
+.hud{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(9,13,19,.75);position:relative;z-index:1}
+.hud .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.hud .m{padding:18px 16px;border-left:1px solid var(--line)}
+.hud .m:last-child{border-right:1px solid var(--line)}
+.hud b{display:block;font-size:26px;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.hud span{font:11px var(--mono);color:var(--dim)}
+.hud .m.live b{font:500 14px/1.6 var(--mono);color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:860px){.hud .wrap{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.hud .m{border-left:0;border-bottom:1px solid var(--line)}.hud .m:nth-child(2n){border-left:1px solid var(--line)}.hud .m:last-child{grid-column:1/-1;border-right:0;border-bottom:0}}
+</style>
+<div class="hud" aria-label="Key figures"><div class="wrap" id="hud"></div></div>
+
+<!-- ===== rail sections ===== -->
+<style>
+section{padding:110px 0;position:relative}
+@media(max-width:700px){section{padding:72px 0}}
+.rail{padding-left:calc(var(--gut) + var(--rail))}
+.rn{position:absolute;left:var(--gut);top:-30px;width:var(--node);height:var(--node)}
+.rn .stage{width:100%;height:100%}
+@media(max-width:700px){.rn{left:8px;top:-18px}.rail{padding-left:calc(8px + var(--rail))}}
+.label{font:12px var(--mono);color:var(--accent);letter-spacing:.05em;margin-bottom:12px;min-height:20px;display:flex;align-items:center;gap:10px}
+.label i{font-style:normal;color:var(--dim)}
+h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.08;font-weight:600;margin-bottom:16px}
+.lead{color:var(--muted);font-size:17px;max-width:660px}
+.card{position:relative;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:28px;transition:border-color .3s}
+.card:hover{border-color:var(--line2)}
+@media(max-width:520px){.card{padding:20px}}
+.tag{font:11px var(--mono);color:var(--muted);border:1px solid var(--line2);padding:3px 9px;border-radius:3px;white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+
+<!-- about -->
+<style>
+.about-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:960px){.about-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+#about-text p{color:var(--muted);font-size:17px;margin-bottom:16px}
+#about-text p:first-child{color:var(--text)}
+.spec{border:1px solid var(--line2);border-radius:var(--r);background:var(--card);font-family:var(--mono);font-size:12.5px}
+.spec h4{font-weight:500;font-size:11px;color:var(--dim);padding:10px 14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.spec dl{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.spec dt,.spec dd{padding:10px 14px;border-bottom:1px solid var(--line)}
+.spec dt{color:var(--dim)}
+.spec dd{color:var(--text);text-align:right}
+.spec dl>:nth-last-child(-n+2){border-bottom:0}
+.spec dd.ok{color:var(--ok)}
+</style>
 <section id="about"><div class="wrap rail">
-  <div class="rn v3" data-kind="monitor"></div>
+  <div class="rn"><div class="stage"><div class="rig spin" data-kind="monitor"></div></div></div>
   <div class="reveal">
-    <div class="label">about</div>
+    <div class="label">about <i>/ profile</i></div>
     <h2>Reliable systems, clearly documented.</h2>
-    <div id="about-text"></div>
-    <div class="stats" id="stats"></div>
+  </div>
+  <div class="about-grid">
+    <div id="about-text" class="reveal"></div>
+    <div class="spec bx reveal"><h4><span>SPEC SHEET</span><span>HG-001</span></h4><dl id="spec"></dl></div>
   </div>
 </div></section>
 
-<section id="now"><div class="wrap rail">
-  <div class="rn v3" data-kind="cluster"></div>
+<!-- current work -->
+<style>
+.now-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:36px}
+.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font:11px var(--mono);color:var(--dim)}
+.status{display:inline-flex;align-items:center;gap:7px;font:11px var(--mono);color:var(--ok);border:1px solid rgba(61,220,151,.28);background:rgba(61,220,151,.06);padding:3px 10px;border-radius:3px}
+.status::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.card h3{font-size:22px;letter-spacing:-.02em;font-weight:600;margin-bottom:8px}
+.card .sum{color:var(--muted);margin-bottom:18px;max-width:760px}
+.pts{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 26px;margin-bottom:20px}
+@media(max-width:760px){.pts{grid-template-columns:minmax(0,1fr)}}
+.pts li{position:relative;padding-left:20px;font-size:15px;color:#c7cdd7}
+.pts li::before{content:"";position:absolute;left:1px;top:9px;width:7px;height:7px;border:1px solid var(--accent);transform:rotate(45deg)}
+.more{display:inline-flex;gap:6px;margin-top:18px;font:13px var(--mono);color:var(--accent)}
+.more:hover{text-decoration:underline}
+/* schematic */
+.schem{margin:6px 0 22px;border:1px dashed var(--line2);border-radius:var(--r);padding:18px 16px 14px;background:rgba(5,8,12,.6)}
+.schem h5{font:500 11px var(--mono);color:var(--dim);margin-bottom:14px;display:flex;justify-content:space-between;gap:10px}
+.chain{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.chain li{position:relative;border:1px solid var(--line3);border-radius:4px;background:var(--face);padding:10px 11px;font:11.5px/1.45 var(--mono);color:var(--muted)}
+.chain li b{display:block;color:var(--text);font-weight:500;font-size:12px;margin-bottom:3px}
+.chain li em{font-style:normal;color:var(--accent)}
+.chain li:not(:last-child)::after{content:"";position:absolute;top:50%;right:-23px;width:22px;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 3px,transparent 3px 7px);background-size:14px 2px;animation:wire 0.8s linear infinite}
+@keyframes wire{to{background-position:14px 0}}
+@media(max-width:900px){
+  .chain{grid-template-columns:minmax(0,1fr);gap:16px}
+  .chain li:not(:last-child)::after{top:auto;bottom:-17px;right:auto;left:22px;width:2px;height:16px;background:repeating-linear-gradient(180deg,var(--accent) 0 3px,transparent 3px 7px);background-size:2px 14px;animation:wirev .8s linear infinite}
+}
+@keyframes wirev{to{background-position:0 14px}}
+</style>
+<section id="work"><div class="wrap rail">
+  <div class="rn"><div class="stage"><div class="rig spin" data-kind="cluster"></div></div></div>
   <div class="reveal">
-    <div class="label">current work</div>
+    <div class="label">current work <i>/ in progress</i></div>
     <h2>What I'm building</h2>
-    <p class="lead">Enterprise application development and hands-on infrastructure, built to production standards and documented end to end.</p>
+    <p class="lead">Enterprise application development by day, production-style infrastructure on my own time, both built to the same standard: verified, version-controlled and written down.</p>
   </div>
   <div class="now-grid" id="now-grid"></div>
 </div></section>
 
+<!-- experience: git graph -->
+<style>
+.graph{margin-top:40px;display:grid;gap:0}
+.commit{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;position:relative}
+.lane{position:relative}
+.lane::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:2px;background:var(--accent);opacity:.7}
+.commit:last-child .lane::before{bottom:auto;height:30px}
+.commit .nd{position:absolute;left:8px;top:24px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.commit.head .nd{background:var(--accent);box-shadow:0 0 0 4px var(--bg),0 0 14px var(--accent)}
+.commit.br .lane::after{content:"";position:absolute;left:15px;top:6px;width:24px;height:24px;border:2px dashed rgba(79,195,247,.6);border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.commit.br .nd{left:32px;top:24px;border-style:dashed}
+.job{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:20px 22px;margin-bottom:18px}
+.commit.head .job{border-color:rgba(79,195,247,.38)}
+.job-head{display:flex;justify-content:space-between;gap:6px 18px;flex-wrap:wrap;margin-bottom:8px}
+.job h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
+.job .org{color:var(--muted);font-size:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.job .dates{color:var(--dim);font:12px var(--mono);white-space:nowrap}
+.commit.head .dates{color:var(--accent)}
+.badge{font:10.5px var(--mono);padding:2px 8px;border-radius:3px;border:1px solid var(--line2);color:var(--muted)}
+.badge.ft{border-color:rgba(79,195,247,.45);color:var(--accent)}
+.badge.in{border-style:dashed}
+.job ul{list-style:none;display:grid;gap:5px;color:var(--muted);font-size:15px}
+.job li{padding-left:16px;position:relative}
+.job li::before{content:"–";position:absolute;left:0;color:var(--dim)}
+.sha{font:11px var(--mono);color:var(--warn);margin-right:6px}
+.promo{font:11px var(--mono);color:var(--ok);margin:-6px 0 14px 0;padding-left:2px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:11px var(--mono);color:var(--dim);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:18px;height:0;border-top:2px solid var(--accent)}.legend i.d{border-top-style:dashed}
+@media(max-width:700px){
+  .commit{grid-template-columns:28px minmax(0,1fr);gap:0 8px}
+  .lane::before{left:6px}
+  .commit .nd{left:0;width:14px;height:14px}
+  .commit.br .lane::after{left:7px;width:14px;height:20px;border-radius:0 10px 0 0}
+  .commit.br .nd{left:13px;width:12px;height:12px}
+  .job{padding:16px}
+  .job h3{font-size:17px}
+  .sha{display:block;margin-bottom:2px}
+}
+</style>
 <section id="experience"><div class="wrap rail">
-  <div class="rn v3" data-kind="switch"></div>
-  <div class="reveal"><div class="label">experience</div><h2>Where I've worked</h2></div>
-  <div class="timeline" id="timeline"></div>
+  <div class="rn"><div class="stage"><div class="rig spin" data-kind="switch"></div></div></div>
+  <div class="reveal">
+    <div class="label">experience <i>/ git log --graph</i></div>
+    <h2>Where I've worked</h2>
+    <div class="legend"><span><i></i>full-time</span><span><i class="d"></i>internship</span></div>
+  </div>
+  <div class="graph" id="graph"></div>
 </div></section>
 
+<!-- skills -->
+<style>
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:36px}
+@media(max-width:1060px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}}
+.skills .card{padding:0;overflow:hidden}
+.skills h4{font:500 11px var(--mono);color:var(--accent);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.skills h4 i{font-style:normal;color:var(--dim)}
+.skills ul{list-style:none;padding:4px 16px 8px}
+.skills li{font-size:14px;color:#c7cdd7;padding:8px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px}
+.skills li::before{content:attr(data-n);font:11px var(--mono);color:var(--dim);padding-top:2px}
+.skills li:last-child{border:0}
+.certs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:1060px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.certs{grid-template-columns:minmax(0,1fr)}}
+.cert{border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:14px 16px;display:flex;gap:14px;align-items:center}
+.cert i{flex:none;width:34px;height:34px;border:1px solid var(--line3);border-radius:4px;color:var(--accent);display:grid;place-items:center;font:normal 11px var(--mono)}
+.cert b{font-weight:500;font-size:14px;display:block;line-height:1.35}
+.cert small{color:var(--dim);font:12px var(--mono)}
+.edu{margin-top:14px;color:var(--muted);font-size:14px;border:1px dashed var(--line2);border-radius:var(--r);padding:14px 16px}
+.edu b{color:var(--text);font-weight:500}
+h3.sub{font-size:20px;font-weight:600;letter-spacing:-.02em;margin-top:60px}
+</style>
 <section id="skills"><div class="wrap rail">
-  <div class="rn v3" data-kind="chip"></div>
-  <div class="reveal"><div class="label">skills</div><h2>Toolkit</h2></div>
+  <div class="rn"><div class="stage"><div class="rig spin" data-kind="chip"></div></div></div>
+  <div class="reveal">
+    <div class="label">skills <i>/ toolkit</i></div>
+    <h2>Toolkit</h2>
+  </div>
   <div class="skills" id="skills-grid"></div>
-  <div class="reveal sub"><h2>Certifications & education</h2></div>
+  <h3 class="sub reveal">Certifications & education</h3>
   <div class="certs" id="certs"></div>
   <div class="edu reveal" id="edu"></div>
 </div></section>
 
+<!-- github -->
+<style>
+.gh-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:36px}
+@media(max-width:960px){.gh-grid{grid-template-columns:minmax(0,1fr)}}
+.repos{display:grid;gap:12px;align-content:start}
+.repo{display:block;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:16px 18px;transition:border-color .2s,transform .2s}
+.repo:hover{border-color:var(--accent);transform:translateY(-2px)}
+.repo b{font:600 14.5px var(--mono);overflow-wrap:anywhere}
+.repo p{color:var(--muted);font-size:14px;margin:6px 0 10px}
+.repo .meta{display:flex;gap:14px;font:11px var(--mono);color:var(--dim);flex-wrap:wrap}
+.shell{border:1px solid var(--line2);border-radius:var(--r);background:#04070b;overflow:hidden;align-self:start}
+.shell .bar i{width:9px;height:9px;border-radius:50%;background:#26303c;display:inline-block;margin-right:5px}
+.shell .bar span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.feed{list-style:none;padding:12px 16px;font:12.5px var(--mono)}
+.feed li{padding:6px 0;color:#c7cdd7;overflow-wrap:anywhere}
+.feed .h{color:var(--warn)}.feed .w{color:var(--dim);font-size:11px}
+.muted{color:var(--muted)}
+.skel{height:80px;border-radius:var(--r);background:linear-gradient(90deg,rgba(255,255,255,.02),rgba(255,255,255,.05),rgba(255,255,255,.02));background-size:200% 100%;animation:sh 1.6s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+</style>
 <section id="github"><div class="wrap rail">
-  <div class="rn v3" data-kind="db"></div>
+  <div class="rn"><div class="stage"><div class="rig spin" data-kind="storage"></div></div></div>
   <div class="reveal">
-    <div class="label">github</div>
+    <div class="label">github <i>/ source</i></div>
     <h2>On GitHub</h2>
-    <p class="lead">Code, labs and project work on <a class="mono" id="gh-link" style="color:var(--accent)"></a>.</p>
+    <p class="lead">Code, labs and project work on <a class="mono" id="gh-link" href="https://github.com/hgandhi2010" style="color:var(--accent)">github.com/hgandhi2010</a>.</p>
   </div>
-  <div class="gh-grid">
+  <div class="gh-grid" id="gh-grid">
     <div class="repos" id="repos"><div class="skel"></div><div class="skel"></div></div>
-    <div class="term reveal">
-      <div class="term-bar"><i></i><i></i><i></i><span id="term-title">git log --oneline</span></div>
+    <div class="shell reveal" id="shell">
+      <div class="bar"><span><i></i><i></i><i></i></span><span id="shell-title">git log --oneline</span></div>
       <ul class="feed" id="feed"><li class="muted">loading…</li></ul>
     </div>
   </div>
 </div></section>
 
+<!-- contact -->
+<style>
+#contact h2{font-size:clamp(32px,6vw,62px)}
+#contact .lead{margin-bottom:26px}
+.contact-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:660px}
+@media(max-width:560px){.contact-list{grid-template-columns:minmax(0,1fr)}}
+.contact-list small{display:block;font:11px var(--mono);color:var(--dim)}
+.contact-list b{font-weight:500;font-size:15px;overflow-wrap:anywhere}
+.reveal-btn{display:block;width:100%;text-align:left;cursor:pointer;border:1px dashed var(--line2);background:var(--card);border-radius:var(--r);padding:14px 16px;min-height:44px}
+.reveal-btn:hover{border-color:var(--accent)}
+.reveal-btn b{color:var(--accent)}
+.c-row{display:flex;gap:8px}
+.c-row a{flex:1;display:block;border:1px solid var(--line2);background:var(--card);border-radius:var(--r);padding:14px 16px}
+.c-row a:hover{border-color:var(--accent)}
+.copy{flex:none;border:1px solid var(--line2);background:var(--card);color:var(--muted);border-radius:var(--r);padding:0 14px;font:12px var(--mono);cursor:pointer;min-height:44px}
+.copy:hover{border-color:var(--accent);color:var(--accent)}
+.note{font:11.5px var(--mono);color:var(--dim);margin:10px 0 0}
+</style>
 <section id="contact"><div class="wrap rail">
-  <div class="rn v3" data-kind="antenna"></div>
+  <div class="rn"><div class="stage"><div class="rig spin" data-kind="antenna"></div></div></div>
   <div class="reveal">
-    <div class="label">contact</div>
+    <div class="label">contact <i>/ open channel</i></div>
     <h2>Let's work together.</h2>
-    <p class="lead">Open to roles in IBM i development, cloud operations and infrastructure — Greater Toronto Area or remote.</p>
+    <p class="lead">Open to roles in IBM i development, infrastructure and cloud operations — Greater Toronto Area or remote.</p>
     <div class="contact-list" id="contact-list"></div>
     <div class="cta" id="contact-cta"></div>
   </div>
 </div></section>
 
-<footer><div class="wrap"><span id="foot-name"></span><span id="foot-upd"></span></div></footer>
+<!-- footer: drawing title block -->
+<style>
+footer{position:relative;z-index:1;padding:0 0 calc(28px + env(safe-area-inset-bottom))}
+.tblock{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));border:1px solid var(--line2);font:11px var(--mono);background:var(--bg2)}
+.tblock div{padding:10px 12px;border-left:1px solid var(--line)}
+.tblock div:first-child{border-left:0}
+.tblock small{display:block;color:var(--dim);font-size:9.5px;letter-spacing:.06em}
+.tblock b{font-weight:500;color:var(--text)}
+@media(max-width:700px){.tblock{grid-template-columns:repeat(2,minmax(0,1fr))}.tblock div{border-left:0;border-top:1px solid var(--line)}.tblock div:first-child{grid-column:1/-1;border-top:0}.tblock div:nth-child(2n+1){border-left:1px solid var(--line)}}
+</style>
+<footer><div class="wrap"><div class="tblock" id="tblock"></div></div></footer>
 
 <script src="data.js"></script>
-<script src="three.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
