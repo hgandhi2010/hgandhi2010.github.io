@@ -4,7 +4,7 @@
    then commit. GitHub Pages republishes in about a minute.
    ========================================================== */
 window.PORTFOLIO = {
-  updated: "2026-12-28",
+  updated: "2026-12-30",
 
   name: "Hemin Gandhi",
   role: "Junior Programmer Analyst · RPG / IBM i",
@@ -52,14 +52,16 @@ window.PORTFOLIO = {
       title: "Northvault Infrastructure Lab",
       status: "Active",
       summary:
-        "A production-style environment for a simulated fintech platform, built from an empty virtual machine up, with a security-first baseline and every step documented.",
+        "A production-style environment for a simulated fintech platform: a main server and a sandbox for break-fix practice, built from empty virtual machines with a security-first baseline and every step documented.",
       points: [
-        "Ubuntu Server 26.04 LTS host on a virtualised network, reachable only through a localhost-bound port forward",
+        "Two Ubuntu Server 26.04 LTS machines: a main server and a full-clone sandbox, each on its own localhost-only port",
         "Key-only SSH (ed25519); password and root login disabled through a prioritised sshd drop-in, verified with sshd -T",
-        "Engineering decision log and incident register: root cause and fix for every issue",
-        "Version-controlled in Git with conventional commits and an append-only operations log"
+        "Snapshot before every risky change; practised a lockout-and-rollback recovery drill on the sandbox",
+        "Incident register with root cause and fix, e.g. traced a hostname that reverted after reboot to a non-persistent change using auth.log",
+        "LVM storage with space held back for online growth; package management with apt; clocks kept on UTC",
+        "Version-controlled in Git with conventional commits, pull requests and an append-only operations log"
       ],
-      tags: ["Linux", "SSH hardening", "Virtualisation", "Git", "Documentation"],
+      tags: ["Linux", "SSH hardening", "Virtualisation", "Snapshots & rollback", "Break-fix drills", "Git"],
       link: "https://github.com/hgandhi2010/north-vault-cloud-journey",
       diagram: true
     },
@@ -144,7 +146,7 @@ window.PORTFOLIO = {
 
   skills: [
     { group: "Enterprise systems", items: ["IBM i", "RPG IV / ILE", "Db2 for i", "SQL", "Microsoft 365 administration", "Active Directory"] },
-    { group: "Infrastructure",     items: ["Linux (Ubuntu Server)", "SSH & access hardening", "VirtualBox", "Amazon EC2", "Azure administration"] },
+    { group: "Infrastructure",     items: ["Linux (Ubuntu Server)", "SSH & access hardening", "VirtualBox snapshots & clones", "LVM storage", "apt package management", "Amazon EC2", "Azure administration"] },
     { group: "Code & tooling",     items: ["Python", "Java", "Git & GitHub", "VS Code · Code for IBM i", "Bash"] },
     { group: "Hardware & IoT",     items: ["ESP32", "Circuit design", "Embedded firmware", "Workstation imaging"] }
   ],

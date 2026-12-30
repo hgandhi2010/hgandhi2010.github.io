@@ -42,8 +42,8 @@ const schematic = `
     <h5><span>SCHEMATIC · access path</span><span>NV-SYS-01</span></h5>
     <ol class="chain">
       <li><b>Windows host</b>OpenSSH client<br>key: <em>ed25519</em></li>
-      <li><b>NAT forward</b><em>127.0.0.1:2222</em> → :22<br>localhost only</li>
-      <li><b>northvault-labs</b>Ubuntu Server 26.04<br>VirtualBox VM</li>
+      <li><b>NAT · 127.0.0.1</b><em>:2222</em> → main<br><em>:2223</em> → sandbox</li>
+      <li><b>2 × Ubuntu 26.04</b>main + sandbox clone<br>snapshot baselines</li>
       <li><b>sshd</b><em>00-hardening.conf</em><br>keys only · no root</li>
       <li><b>Git</b>log.md · decisions<br>incident register</li>
     </ol>
@@ -147,15 +147,15 @@ api(`users/${D.github}/repos?sort=pushed&per_page=8`)
         <b>${esc(r.name)}</b><p>${esc(r.description || "No description yet.")}</p>
         <div class="meta">${r.language ? `<span>● ${esc(r.language)}</span>` : ""}<span>★ ${Number(r.stargazers_count) || 0}</span><span>pushed ${ago(r.pushed_at)}</span></div>
       </a>`).join("");
-    return Promise.all(rs.slice(0, 3).map(r => api(`repos/${r.full_name}/commits?per_page=8`).then(cs => cs.map(c => ({
+    return Promise.all(rs.slice(0, 3).map(r => api(`repos/${r.full_name}/commits?per_page=30`).then(cs => cs.map(c => ({
       sha: String(c.sha).slice(0, 7), msg: String(c.commit.message).split("\n")[0], repo: r.name, at: c.commit.author.date, url: c.html_url
     }))).catch(() => [])));
   })
   .then(lists => {
-    const items = lists.flat().sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 8);
+    const items = lists.flat().sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 40);
     if (!items.length) { $("feed").innerHTML = `<li class="muted">no recent public commits</li>`; return; }
     $("feed").innerHTML = items.map(i => `<li><a href="${esc(i.url)}" target="_blank" rel="noopener"><span class="h">${esc(i.sha)}</span> ${esc(i.msg)}</a><br><span class="w">${esc(i.repo)} · ${ago(i.at)}</span></li>`).join("");
-    $("hud-live").textContent = items[0].msg; $("hud-live-l").textContent = "last commit · " + ago(items[0].at);
+    $("shell-count").textContent = items.length + " commits · scroll"; $("hud-live").textContent = items[0].msg; $("hud-live-l").textContent = "last commit · " + ago(items[0].at);
   })
   .catch(ghFallback);
 
